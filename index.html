@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19070d">
+<title>A Little New Year Love</title>
+<style>
+:root{--ink:#fff4ec;--muted:#d5aeb3;--red:#ed3153;--deep:#19070d;--gold:#f4c98b;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 10%,#4c1425 0,#280d18 36%,var(--deep) 78%);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 0.55px,transparent .8px);background-size:7px 7px;mask-image:linear-gradient(transparent,#000 45%,transparent)}
+.glow{position:fixed;width:410px;height:410px;top:48%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#e2264b14;filter:blur(35px);pointer-events:none}
+main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:30px 20px}.screen{display:none;width:min(100%,760px);text-align:center;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font:600 10px/1.3 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}.ornament{color:#ec4962;font-size:18px;letter-spacing:.45em;margin:18px 0 14px}.kicker{margin:0 0 16px;color:#e2b9bc;font-style:italic;font-size:16px}h1{font-size:clamp(44px,8vw,78px);line-height:.99;letter-spacing:-.055em;font-weight:400;margin:0 auto 22px;max-width:720px}h1 em{color:#ff7685;font-weight:400}.subtitle{color:#dfc3c3;font-size:17px;line-height:1.7;max-width:470px;margin:0 auto}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;padding:15px 25px;border:1px solid #f38695;border-radius:999px;background:linear-gradient(115deg,#a71d3b,#e33a58);color:white;font:600 11px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 38px #d8294b2c;transition:transform .2s,box-shadow .2s}.button:hover{transform:translateY(-2px);box-shadow:0 12px 42px #d8294b50}.button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.button.quiet{background:transparent;border-color:#9a5360;box-shadow:none;color:#f0dadd}.foot{margin-top:30px;color:#98717b;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.letter-wrap{max-width:600px;margin:0 auto}.letter{position:relative;margin:28px auto 0;padding:clamp(27px,6vw,48px);text-align:left;border:1px solid #ed9a962e;background:linear-gradient(135deg,#fff9f00c,#f1587010);box-shadow:0 24px 90px #0003;border-radius:4px}.letter:before,.letter:after{content:"✦";position:absolute;color:#eebc7e;font-size:13px}.letter:before{top:16px;left:18px}.letter:after{right:18px;bottom:14px}.letter p{font-size:clamp(16px,2vw,19px);line-height:1.85;color:#f4e4df;margin:0 0 15px}.letter .salute{font-style:italic;color:#ff9aa5}.letter .sign{color:#ff9aa5;font-style:italic;font-size:23px;margin:19px 0 0}.lock-icon{width:64px;height:64px;border-radius:50%;margin:25px auto 20px;display:grid;place-items:center;border:1px solid #f18996;box-shadow:0 0 40px #ef315326;color:#ff7184;font-size:27px}.pin{width:190px;margin:26px auto 0;padding:14px 10px;text-align:center;color:#fff;background:#ffffff09;border:0;border-bottom:1px solid #e98290;border-radius:0;font:24px Arial,sans-serif;letter-spacing:.38em}.pin::placeholder{color:#986874}.error{height:20px;margin:10px 0 0;color:#ff9ba6;font:13px Arial,sans-serif}
+#gallery{width:min(100%,970px)}#gallery h1{font-size:clamp(39px,7vw,66px);margin-bottom:12px}.gallery-sub{color:#dbb8bc;margin:0 auto 14px;font-style:italic}.heart-shell{width:min(82vw,560px);margin:12px auto 0;filter:drop-shadow(0 20px 35px #ed21464a)}.heart-svg{display:block;width:100%;height:auto;overflow:visible}.tile-stroke{fill:none;stroke:#fff0de;stroke-width:3.3;vector-effect:non-scaling-stroke}.after-heart{margin-top:4px;color:#f4bdc2;font-style:italic;font-size:18px}.photo-help{font:12px/1.6 Arial,sans-serif;color:#d3aeb6;margin:13px auto 0;max-width:480px}.photo-button{margin-top:18px}.photo-button input{display:none}.music-control{position:fixed;right:18px;bottom:18px;z-index:4;padding:11px 15px;border-radius:999px;border:1px solid #86404d;background:#230c15db;color:#f8dfe1;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px)}.music-control span{color:#ff8190;margin-right:7px}.music-control[hidden]{display:none}.tiny{font:10px Arial,sans-serif;letter-spacing:.08em;color:#a97c84;margin:11px 0 0}
+@media(max-width:520px){main{padding:26px 16px}.letter{padding:32px 23px}.letter p{line-height:1.72}.heart-shell{width:min(96vw,470px)}.music-control{right:12px;bottom:12px}.gallery-sub{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<main>
+<section class="screen active" id="welcome" aria-labelledby="welcome-title">
+  <p class="eyebrow">A little New Year surprise</p><div class="ornament">✦ &nbsp; ♥ &nbsp; ✦</div>
+  <p class="kicker">for my favorite person</p>
+  <h1 id="welcome-title">One more year<br>of <em>choosing you.</em></h1>
+  <p class="subtitle">The calendar turns, the fireworks fade, and somehow you are still my very favorite thing.</p>
+  <button class="button" data-next="letter">Open your little gift <span aria-hidden="true">→</span></button>
+  <p class="foot">Made with all my love · Happy New Year</p>
+</section>
+<section class="screen" id="letter" aria-labelledby="letter-title">
+  <div class="letter-wrap"><p class="eyebrow">A note for the year ahead</p><div class="letter">
+    <p class="salute">My love,</p>
+    <p>As this new year begins, I just want you to know how grateful I am that I get to do life with you. You make ordinary days feel warmer, hard days feel lighter, and every good moment even sweeter just by being there.</p>
+    <p>I hope this year brings you the joy, peace, laughter, and love you deserve. Whatever it holds, I want to keep cheering you on, making memories with you, and finding a hundred little ways to remind you how deeply you are loved.</p>
+    <p>Here’s to more late-night talks, silly laughs, new adventures, and quiet moments together. My favorite part of every year will always be you.</p>
+    <p class="sign">Happy New Year, sweetheart. ♥</p>
+  </div><button class="button" data-next="lock">There’s one more little thing <span aria-hidden="true">→</span></button></div>
+</section>
+<section class="screen" id="lock" aria-labelledby="lock-title">
+  <p class="eyebrow">Just for you</p><div class="lock-icon" aria-hidden="true">♥</div>
+  <p class="kicker">a little secret is waiting</p><h1 id="lock-title" style="font-size:clamp(40px,7vw,62px)">Open the <em>love lock.</em></h1>
+  <p class="subtitle">Enter the four-digit code to see what I made for you.</p>
+  <form id="pin-form"><input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" aria-label="Four-digit love lock code" placeholder="••••"><p class="error" id="pin-error" aria-live="polite"></p><button class="button" type="submit">Unlock my heart <span aria-hidden="true">♥</span></button></form>
+</section>
+<section class="screen" id="gallery" aria-labelledby="gallery-title">
+  <p class="eyebrow">All my favorite things, in one place</p><h1 id="gallery-title">My heart is <em>yours.</em></h1>
+  <p class="gallery-sub">Every little moment leads back to you.</p>
+  <div class="heart-shell"><svg class="heart-svg" viewBox="0 0 400 360" role="img" aria-label="A heart made from a mosaic of photo tiles">
+    <defs><clipPath id="heartClip"><path d="M200 344C170 315 27 222 27 125 27 67 65 29 119 29c34 0 62 19 81 45 19-26 47-45 81-45 54 0 92 38 92 96 0 97-143 190-173 219Z"/></clipPath><linearGradient id="redFill" x2="0" y2="1"><stop stop-color="#ff526a"/><stop offset="1" stop-color="#a90830"/></linearGradient></defs>
+    <path d="M200 344C170 315 27 222 27 125 27 67 65 29 119 29c34 0 62 19 81 45 19-26 47-45 81-45 54 0 92 38 92 96 0 97-143 190-173 219Z" fill="url(#redFill)"/>
+    <g id="photoTiles" clip-path="url(#heartClip)"></g>
+  </svg></div>
+  <p class="after-heart">You are my home, my joy, my always. ♥</p>
+  <label class="button quiet photo-button" for="photos">Add your favorite photos <span aria-hidden="true">＋</span><input id="photos" type="file" accept="image/*" multiple></label>
+  <p class="photo-help" id="photo-help">Your photos are already in the heart. Add more pictures; additions stay in your browser.</p>
+  <p class="tiny">A new year, a million more memories to make.</p>
+</section>
+</main>
+<button class="music-control" id="music" hidden><span>♫</span><b>Play our song</b></button>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='gallery')document.getElementById('music').hidden=false}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.next)));
+document.getElementById('pin-form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('pin');if(input.value==='0203'){document.getElementById('pin-error').textContent='';show('gallery')}else{document.getElementById('pin-error').textContent='Not quite, my love. Try again ♥';input.value='';input.focus()}});
+
+// A tiny original, softly changing chime bed, synthesized locally after the visitor presses play.
+let audioCtx=null,playing=false,loopTimer=null,step=0,activeNodes=[];
+const musicButton=document.getElementById('music');
+const notes=[[196,246.94,293.66,369.99],[174.61,220,261.63,329.63],[146.83,196,246.94,293.66],[164.81,207.65,246.94,311.13]];
+function chime(){if(!playing||!audioCtx)return;const chord=notes[step%notes.length],now=audioCtx.currentTime;chord.forEach((hz,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=i===0?'sine':'triangle';osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(i===0?.052:.021,now+1.3);gain.gain.exponentialRampToValueAtTime(.0001,now+5.8);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+6);activeNodes.push(osc)});step++;loopTimer=setTimeout(chime,3600)}
+async function toggleMusic(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)()}if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;if(playing){chime();musicButton.querySelector('b').textContent='Pause the music'}else{clearTimeout(loopTimer);activeNodes.forEach(n=>{try{n.stop()}catch(_){}});activeNodes=[];musicButton.querySelector('b').textContent='Play our song'}}
+musicButton.addEventListener('click',toggleMusic);
+
+// The starting mosaic uses original tiny illustrated scenes; personal photos replace these tiles in the browser.
+const tiles=document.getElementById('photoTiles'),cols=5,rows=6,tileW=80,tileH=60;
+const palettes=[['#f8c9a7','#dc6170','#653346'],['#a6d3ce','#4f8991','#1e5060'],['#ffe1a2','#f39a6b','#784c66'],['#dbc8e8','#aa789c','#603e65'],['#c1d9a4','#7eaa78','#426668'],['#ffc5bc','#ee7981','#7e365b'],['#c2c9ed','#758cca','#454c83'],['#ffdaa8','#c76c55','#6d4144'],['#d8e7db','#91b9aa','#52706e'],['#efd0c8','#d07c85','#844b5d'],['#c7dcea','#7aa8c8','#446984'],['#f8d7a0','#e69c76','#8f6170'],['#e8b9d0','#c66a8c','#784765'],['#b8d6d1','#6a9997','#405d72'],['#f9dda8','#d68762','#76506b'],['#c9d7f0','#8197c4','#505c88'],['#f3c7bb','#df8390','#93536c'],['#d4e6b6','#8bad80','#4d746e'],['#eed5ea','#bb8dbb','#725575'],['#f5d2a8','#de866a','#84526a'],['#c5dfeb','#79a5bc','#496c83'],['#f6c2a2','#e46c72','#773d56'],['#c4d8b4','#8db08a','#52716a'],['#e7c6d6','#be7891','#734b67'],['#f5d99d','#cf8965','#70556a'],['#c5d5ef','#889bc6','#4e5c83'],['#f3c2c7','#dc7081','#813f60'],['#c4e2dc','#75aaa2','#446d73'],['#ffdaa7','#e69a70','#8b586b'],['#d9c2e4','#aa7cb0','#644c78']];
+function sceneData(i){const p=palettes[i%palettes.length],sunX=16+(i*17)%48,sunY=13+(i*7)%14;const scene=`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="160" height="120" fill="url(#sky)"/><circle cx="${sunX}" cy="${sunY}" r="10" fill="#fff3d4" opacity=".92"/><path d="M0 79 42 42 74 73 101 47 160 91v29H0Z" fill="${p[2]}" opacity=".82"/><path d="M0 91Q34 76 70 93t90-2v29H0Z" fill="${p[1]}" opacity=".85"/><path d="M0 105q40-9 80 0t80 0v15H0Z" fill="${p[2]}" opacity=".55"/><circle cx="115" cy="36" r="2" fill="#fff9ed"/><circle cx="135" cy="53" r="1.7" fill="#fff9ed"/><path d="M102 96q9-11 18 0m-49-9q6-8 12 0" fill="none" stroke="#fff0dd" stroke-width="2" opacity=".78"/></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(scene)}
+const defaultPhotos=["photos/1.jpeg","photos/0.jpeg","photos/9.jpeg","photos/7.jpeg","photos/8.jpeg","photos/3.jpeg","photos/2.jpeg"];
+const tileImages=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const index=y*cols+x;const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('x',x*tileW);im.setAttribute('y',y*tileH);im.setAttribute('width',tileW);im.setAttribute('height',tileH);im.setAttribute('preserveAspectRatio','xMidYMid slice');im.setAttribute("href",defaultPhotos[index%defaultPhotos.length]);tiles.append(im);const line=document.createElementNS('http://www.w3.org/2000/svg','rect');line.setAttribute('x',x*tileW);line.setAttribute('y',y*tileH);line.setAttribute('width',tileW);line.setAttribute('height',tileH);line.setAttribute('class','tile-stroke');tiles.append(line);tileImages.push(im)}
+document.getElementById('photos').addEventListener('change',e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;const help=document.getElementById('photo-help');let loaded=0;files.forEach((file,i)=>{const reader=new FileReader();reader.onload=()=>{for(let n=i;n<tileImages.length;n+=files.length)tileImages[n].setAttribute('href',reader.result);loaded++;if(loaded===files.length)help.textContent=`Your ${files.length} photo${files.length===1?'':'s'} now fill the heart. Add more any time. ♥`};reader.readAsDataURL(file)});});
+</script>
+</body>
+</html>
+
