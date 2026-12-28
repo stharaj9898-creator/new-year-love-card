@@ -1,12 +1,7 @@
 ﻿# New Year Love Card
 
-A small, self-contained New Year card with a PIN lock, a photo heart, and a locally generated instrumental.
+A small interactive New Year greeting with a loving note, a PIN reveal, an illustrated heart mosaic, and an original romantic instrumental.
 
-## Publish with GitHub Pages
+The card is published with GitHub Pages from the repository root. The heart currently contains illustrated tiles and no uploaded photos.
 
-1. Create a new GitHub repository and add `index.html` and the whole `photos` folder from this directory.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then select the `main` branch and `/ (root)` and save.
-4. GitHub will show the page link in the Pages section after it finishes publishing.
-
-The page and its bundled photos will be visible to anyone who can access the published site. The lock is a playful reveal and is not a privacy/security feature.
+The PIN is a playful reveal, not a security feature.
