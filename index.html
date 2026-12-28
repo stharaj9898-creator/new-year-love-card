@@ -64,14 +64,28 @@ function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));win
 document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.next)));
 document.getElementById('pin-form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('pin');if(input.value==='0203'){document.getElementById('pin-error').textContent='';show('gallery')}else{document.getElementById('pin-error').textContent='Not quite, my love. Try again ♥';input.value='';input.focus()}});
 
-// A tiny original, softly changing chime bed, synthesized locally after the visitor presses play.
-let audioCtx=null,playing=false,loopTimer=null,step=0,activeNodes=[];
+// An original romantic melody, composed for this card and synthesized locally after the visitor presses play.
+let audioCtx=null,playing=false,beatTimer=null,beatIndex=0,activeNodes=[];
 const musicButton=document.getElementById('music');
-const notes=[[196,246.94,293.66,369.99],[174.61,220,261.63,329.63],[146.83,196,246.94,293.66],[164.81,207.65,246.94,311.13]];
-function chime(){if(!playing||!audioCtx)return;const chord=notes[step%notes.length],now=audioCtx.currentTime;chord.forEach((hz,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=i===0?'sine':'triangle';osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(i===0?.052:.021,now+1.3);gain.gain.exponentialRampToValueAtTime(.0001,now+5.8);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+6);activeNodes.push(osc)});step++;loopTimer=setTimeout(chime,3600)}
-async function toggleMusic(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)()}if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;if(playing){chime();musicButton.querySelector('b').textContent='Pause the music'}else{clearTimeout(loopTimer);activeNodes.forEach(n=>{try{n.stop()}catch(_){}});activeNodes=[];musicButton.querySelector('b').textContent='Play our song'}}
+const tempo=77,beatSeconds=60/tempo;
+const songChords=[[55,59,62,66],[54,57,62,64],[52,55,59,62],[48,52,55,59],[55,59,62,66],[54,57,62,64],[52,55,59,62],[48,52,55,59]];
+const songMelody=[
+  [[71,0.82],[74,0.82],[76,0.92],[74,0.9]],
+  [[69,0.82],[71,0.82],[74,0.96],[71,0.9]],
+  [[67,0.82],[71,0.82],[74,0.92],[76,0.9]],
+  [[74,0.98],[71,0.82],[69,0.82],[67,1.35]],
+  [[71,0.82],[74,0.82],[79,1.05],[76,0.9]],
+  [[74,1.12],[71,0.82],[69,0.82],[71,0.9]],
+  [[67,0.82],[71,0.82],[74,1.05],[71,0.9]],
+  [[69,0.82],[67,0.82],[74,1.65],null]
+];
+function midiHz(note){return 440*Math.pow(2,(note-69)/12)}
+function register(osc){activeNodes.push(osc);osc.onended=()=>{activeNodes=activeNodes.filter(node=>node!==osc)}}
+function pluck(note,duration,volume,type){const now=audioCtx.currentTime,hz=midiHz(note),osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(hz,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.035);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume*.28),now+Math.min(.16,duration*.34));gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+duration+.04);register(osc)}
+function pad(note,duration,volume){const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=midiHz(note);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.55);gain.gain.setValueAtTime(volume*.78,now+Math.max(.58,duration-.55));gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+duration+.04);register(osc)}
+function playBeat(){if(!playing||!audioCtx)return;const position=beatIndex%32,bar=Math.floor(position/4),within=position%4;if(within===0){const chord=songChords[bar];chord.forEach((note,i)=>pad(note,beatSeconds*4.25,i===0?.018:.012));pad(chord[0]-12,beatSeconds*3.7,.024)}const melodyNote=songMelody[bar][within];if(melodyNote){const [note,length]=melodyNote;pluck(note,beatSeconds*length,.105,'triangle');pluck(note+12,beatSeconds*Math.min(.42,length*.55),.018,'sine')}beatIndex=(beatIndex+1)%32;beatTimer=setTimeout(playBeat,beatSeconds*1000)}
+async function toggleMusic(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;if(playing){musicButton.querySelector('b').textContent='Pause the music';playBeat()}else{clearTimeout(beatTimer);activeNodes.forEach(node=>{try{node.stop()}catch(_){}});activeNodes=[];musicButton.querySelector('b').textContent='Play our song'}}
 musicButton.addEventListener('click',toggleMusic);
-
 // The starting mosaic uses original tiny illustrated scenes; personal photos replace these tiles in the browser.
 const tiles=document.getElementById('photoTiles'),cols=5,rows=6,tileW=80,tileH=60;
 const palettes=[['#f8c9a7','#dc6170','#653346'],['#a6d3ce','#4f8991','#1e5060'],['#ffe1a2','#f39a6b','#784c66'],['#dbc8e8','#aa789c','#603e65'],['#c1d9a4','#7eaa78','#426668'],['#ffc5bc','#ee7981','#7e365b'],['#c2c9ed','#758cca','#454c83'],['#ffdaa8','#c76c55','#6d4144'],['#d8e7db','#91b9aa','#52706e'],['#efd0c8','#d07c85','#844b5d'],['#c7dcea','#7aa8c8','#446984'],['#f8d7a0','#e69c76','#8f6170'],['#e8b9d0','#c66a8c','#784765'],['#b8d6d1','#6a9997','#405d72'],['#f9dda8','#d68762','#76506b'],['#c9d7f0','#8197c4','#505c88'],['#f3c7bb','#df8390','#93536c'],['#d4e6b6','#8bad80','#4d746e'],['#eed5ea','#bb8dbb','#725575'],['#f5d2a8','#de866a','#84526a'],['#c5dfeb','#79a5bc','#496c83'],['#f6c2a2','#e46c72','#773d56'],['#c4d8b4','#8db08a','#52716a'],['#e7c6d6','#be7891','#734b67'],['#f5d99d','#cf8965','#70556a'],['#c5d5ef','#889bc6','#4e5c83'],['#f3c2c7','#dc7081','#813f60'],['#c4e2dc','#75aaa2','#446d73'],['#ffdaa7','#e69a70','#8b586b'],['#d9c2e4','#aa7cb0','#644c78']];
@@ -82,4 +96,5 @@ document.getElementById('photos').addEventListener('change',e=>{const files=[...
 </script>
 </body>
 </html>
+
 
